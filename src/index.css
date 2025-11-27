@@ -1,0 +1,496 @@
+/* --- src/index.css --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+/* 1. 定義顏色變數 (義大利配色 & 系統色) */
+:root {
+  --primary-green: #10b981; /* 義大利綠 */
+  --primary-green-light: #d1fae5; /* 淺綠背景 */
+  --primary-red: #f43f5e; /* 義大利紅 */
+  --primary-red-light: #ffe4e6; /* 淺紅背景 */
+  --bg-color: #f8fafc; /* 整體灰白背景 */
+  --text-dark: #1e293b; /* 深色文字 */
+  --text-grey: #64748b; /* 灰色文字 */
+  --white: #ffffff;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --radius-lg: 1.5rem; /* 大圓角 */
+}
+
+/* 2. 全域重置 */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  overflow: hidden; /* 防止雙重捲軸 */
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* 3. App 主要佈局 */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景模糊光暈 */
+.bg-decoration-green {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(
+    circle,
+    rgba(16, 185, 129, 0.15) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bg-decoration-red {
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(244, 63, 94, 0.15) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 4. 側邊欄樣式 */
+.sidebar {
+  width: 90px;
+  background-color: var(--white);
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 0;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.logo-box {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--primary-green), #059669);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.nav-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-grey);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 0.5rem;
+}
+
+.nav-btn:hover {
+  background-color: #f1f5f9;
+  color: var(--primary-green);
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  background-color: var(--primary-green-light);
+  color: var(--primary-green);
+}
+
+.nav-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* 5. 主內容區樣式 */
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  position: relative;
+}
+
+.view-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 4rem;
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* 卡片與格線 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* 6. 閱讀器 (Reader) 樣式 */
+.reader-layout {
+  display: flex;
+  gap: 2rem;
+  height: calc(100vh - 5rem);
+  animation: slideIn 0.3s ease-out;
+}
+
+.reader-text-area {
+  flex: 2;
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  overflow-y: auto;
+  box-shadow: var(--shadow-sm);
+  font-family: "Georgia", serif;
+  font-size: 1.25rem;
+  line-height: 2;
+  color: #334155;
+}
+
+.word-span {
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.word-span:hover {
+  background-color: var(--primary-green-light);
+  color: #064e3b;
+}
+
+.word-span.selected {
+  background-color: #a7f3d0;
+  color: #065f46;
+  font-weight: bold;
+  box-shadow: 0 0 0 2px #10b981;
+}
+
+.reader-sidebar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 300px;
+}
+
+/* 7. 單字競技場 (Arena) 與 測驗按鈕樣式 */
+.arena-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh; /* 確保在首頁時也有足夠高度 */
+}
+
+.quiz-option {
+  width: 100%;
+  padding: 1.2rem;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  font-size: 1.1rem;
+  color: var(--text-grey);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quiz-option:hover {
+  border-color: var(--primary-green);
+  background-color: var(--primary-green-light);
+  color: var(--primary-green);
+}
+
+/* --- 測驗狀態樣式 (關鍵) --- */
+
+/* 答對 (綠色) */
+.quiz-option.correct {
+  background-color: var(--primary-green);
+  color: white;
+  border-color: var(--primary-green);
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+}
+
+/* 答錯 (紅色 + 震動) */
+.quiz-option.error {
+  background-color: var(--primary-red);
+  color: white;
+  border-color: var(--primary-red);
+  animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* 其他未選 (變淡) */
+.quiz-option.dim {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 8. 按鈕與動畫 */
+.btn-primary {
+  width: 100%;
+  padding: 0.9rem;
+  background-color: #1e293b;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary:hover {
+  background-color: #0f172a;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-action {
+  background: transparent;
+  border: none;
+  color: var(--text-grey);
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 0.2s;
+  font-weight: 600;
+}
+.btn-action:hover {
+  background: #f1f5f9;
+  color: var(--text-dark);
+}
+
+/* 動畫定義 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  20%,
+  80% {
+    transform: translate3d(2px, 0, 0);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  40%,
+  60% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+/* --- src/index.css (貼在最下方) --- */
+
+/* 設定頁面專用樣式 */
+.setting-section {
+  margin-bottom: 2rem;
+}
+
+.setting-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+}
+
+/* 漂亮的輸入框 */
+.input-styled {
+  padding: 0.8rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  color: var(--text-dark);
+  background: #f8fafc;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.input-styled:focus {
+  border-color: var(--primary-green);
+  background: white;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+/* 漂亮的 iOS 風格開關 (Toggle Switch) */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #cbd5e1;
+  transition: 0.3s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input:checked + .slider {
+  background-color: var(--primary-green);
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+/* --- src/index.css (貼在最下方) --- */
+
+/* --- src/index.css (請取代檔案最下方的所有 dark-mode 相關代碼) --- */
+
+/* 1. 變數層：定義深色模式的基本色票 */
+body.dark-mode {
+  --bg-color: #0f172a; /* 極深藍背景 */
+  --text-dark: #f1f5f9; /* 主要文字變亮白 */
+  --text-grey: #cbd5e1; /* 次要文字變淺灰 */
+
+  --primary-green-light: #064e3b; /* 綠色背景變深 */
+  --primary-red-light: #881337; /* 紅色背景變深 */
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.7);
+}
+
+/* 2. 卡片層 (關鍵修正)：讓卡片變深色，解決「太亮」的問題 */
+body.dark-mode .card {
+  background: rgba(30, 41, 59, 0.95) !important; /* 強制變深藍灰 */
+  border-color: rgba(255, 255, 255, 0.1); /* 微光邊框 */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); /* 加深陰影 */
+}
+
+/* 3. 輸入框與按鈕層 */
+body.dark-mode .input-styled,
+body.dark-mode .quiz-option {
+  background-color: #1e293b;
+  border-color: #475569;
+  color: white;
+}
+
+/* 4. 下拉選單修正 */
+body.dark-mode select.input-styled option {
+  background-color: #1e293b;
+  color: white;
+}
